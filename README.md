@@ -9,7 +9,7 @@ The pitch for [ARIADNE](https://github.com/ymhamdi/ARIADNE), in two versions wit
 | Version | What it is | Where |
 |---|---|---|
 | **Canva deck** | 15 slides on the *Blue White Modern Medical Healthcare* template, with speaker notes | [Open in Canva](https://www.canva.com/d/JHNFIEMtcRFbpLm) · [`canva/`](canva/) for PDF and PPTX exports |
-| **Interactive web deck** | The same 15 slides, animated, with live widgets that replay the app's rules | [`index.html`](index.html): open it in a browser |
+| **Interactive web deck** | The same 15 slides, animated, with live widgets that replay the app's rules | Live: https://ymhamdi.github.io/Presentation-ARIADNE-/ (once GitHub Pages is on) · or open [`index.html`](index.html) |
 
 ![Preview of the 15 Canva slides](preview/canva-deck-preview.png)
 
@@ -28,7 +28,8 @@ You can also click the knots on the thread at the bottom of the screen to jump t
 
 **What moves and what you can click**
 
-- **Ariadne's thread.** A line along the bottom of the screen draws itself as the pitch goes on. On the cover, threads join Salma's record to the five workspaces.
+- **Ariadne's thread.** A line along the bottom of the screen draws itself as the pitch goes on. On the cover, threads join Salma's record to the five workspaces, and the diagram follows the mouse.
+- **Flowing threads.** Glowing threads drift behind the dark slides, and each slide's content animates in again every time you open it.
 - **Core concept.** Click a role (patient, doctor, clinic desk, relative, pharmacist) to light up the 12 data categories that role may see.
 - **Fact review.** Confirm or reject each of the 4 facts read from the fictional discharge sheet.
 - **Refused by default.** Send a request as Dr. Amira, Dr. Youssef or Sami, and watch the server log and Salma's access history. Switch Sami's access off to see it stop on his next request.

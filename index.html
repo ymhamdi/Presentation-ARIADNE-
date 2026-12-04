@@ -540,6 +540,8 @@ button{font:inherit;cursor:pointer}
 </section>
 </main>
 
+<!-- FLOWING THREADS BACKGROUND -->
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:2;mix-blend-mode:screen;transition:opacity .8s"></canvas>
 <!-- THREAD + CONTROLS -->
 <style>
 .rail{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:12px;padding:0 clamp(12px,2vw,24px);background:linear-gradient(0deg,rgba(5,12,34,.85),rgba(5,12,34,0));z-index:5}
@@ -630,16 +632,17 @@ document.addEventListener('keydown',e=>{
 
 /* slide activation */
 const started=new Set();
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.55){const i=slides.indexOf(en.target);cur=i;en.target.classList.add('on');paint();if(!started.has(i)){started.add(i);onEnter(i)}}})},{root:deck,threshold:[.56]});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{const i=slides.indexOf(en.target);
+  if(en.isIntersecting&&en.intersectionRatio>.55){cur=i;en.target.classList.add('on');paint();onEnter(i,!started.has(i));started.add(i);bgFor(i)}
+  else if(en.intersectionRatio<.12&&en.target.classList.contains('on')){en.target.classList.remove('on');en.target.querySelectorAll('[data-w]').forEach(b=>b.style.width='0')}})},{root:deck,threshold:[0,.1,.56]});
 slides.forEach(s=>io.observe(s));
-
 function countUp(el){const t=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now(),dur=1600;
   const step=now=>{const p=Math.min(1,(now-t0)/dur),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function onEnter(i){
+function onEnter(i,first){
   const s=slides[i];
   s.querySelectorAll('[data-count]').forEach(countUp);
   s.querySelectorAll('[data-w]').forEach(b=>setTimeout(()=>b.style.width=b.dataset.w+'%',50));
-  if(i===4)setTimeout(()=>request('youssef'),900);
+  if(i===4&&first)setTimeout(()=>request('youssef'),900);
   if(i===6)runChat();
   if(i===8)runTask();
 }
@@ -728,6 +731,27 @@ document.getElementById('replayTask').onclick=runTask;
 const TEAM=[["Amir-Bannani","Platform, access rules, AI"],["dzrder","Patient record, documents, medication, caregivers (backend)"],["lou","Patient and caregiver screens"],["ymhamdi","Doctor, clinic and pharmacy workspaces, care coordination"],["mednourbenali5-max","Cancer module"],["WalaSelmiii","Diabetes module"]];
 document.getElementById('team').innerHTML=TEAM.map((t,i)=>`<div class="rv" style="--d:${i+1}"><b>${t[0]}</b><span style="opacity:.85">${t[1]}</span></div>`).join('');
 
+/* flowing threads background */
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');let bw=0,bh=0,dpr=1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bgSize(){dpr=Math.min(2,devicePixelRatio||1);bw=innerWidth;bh=innerHeight;bg.width=bw*dpr;bg.height=bh*dpr;bx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',bgSize);bgSize();
+const TH=[...Array(6)].map((_,k)=>({y:.18+k*.13,a:28+k*9,f:.0018+k*.00035,s:.00035+k*.00012,ph:k*1.7}));
+const yAt=(t,x,T)=>bh*T.y+Math.sin(x*T.f+t*T.s+T.ph)*T.a+Math.sin(x*T.f*2.3-t*T.s*1.6)*T.a*.35;
+function frame(t){
+  bx.clearRect(0,0,bw,bh);
+  TH.forEach((T,k)=>{bx.beginPath();for(let x=-20;x<=bw+20;x+=16){const y=yAt(t,x,T);x<-10?bx.moveTo(x,y):bx.lineTo(x,y)}
+    bx.strokeStyle=`rgba(121,173,255,${.16+k*.025})`;bx.lineWidth=1.4;bx.stroke();
+    for(let j=0;j<2;j++){const x=((t*(.05+k*.012)+j*bw/2+k*170)%(bw+80))-40,y=yAt(t,x,T);
+      const g=bx.createRadialGradient(x,y,0,x,y,10);g.addColorStop(0,'rgba(219,231,255,.95)');g.addColorStop(1,'rgba(121,173,255,0)');bx.fillStyle=g;bx.beginPath();bx.arc(x,y,10,0,7);bx.fill()}});
+  if(!still&&!document.hidden)requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!still)requestAnimationFrame(frame)});
+requestAnimationFrame(frame);
+function bgFor(i){bg.style.opacity=slides[i].classList.contains('dark')?'.7':'0'}
+/* cover parallax */
+const web=document.querySelector('.web');
+slides[0].addEventListener('pointermove',e=>{if(still)return;const r=slides[0].getBoundingClientRect(),dx=(e.clientX-r.width/2)/r.width,dy=(e.clientY-r.height/2)/r.height;web.style.transform=`translate(${dx*-18}px,${dy*-18}px) rotate(${dx*4}deg)`});
+web.style.transition='transform .4s ease-out';
 /* lightbox */
 const lb=document.getElementById('lb');
 document.querySelectorAll('.real').forEach(b=>b.onclick=()=>{const box=document.getElementById('lbImgs');box.innerHTML='';b.dataset.img.split('|').forEach(src=>{const im=new Image();im.src=src;im.alt='Real screen from the running ARIADNE app';box.append(im)});try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
