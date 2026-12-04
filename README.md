@@ -8,7 +8,7 @@ The pitch for [ARIADNE](https://github.com/ymhamdi/ARIADNE), in two versions wit
 
 | Version | What it is | Where |
 |---|---|---|
-| **Canva deck** | 15 slides on the *Blue White Modern Medical Healthcare* template, with speaker notes | [Open in Canva](https://www.canva.com/d/JHNFIEMtcRFbpLm) · [`canva/`](canva/) for PDF and PPTX exports |
+| **Canva deck** | 15 slides on the *Blue White Modern Medical Healthcare* template, with speaker notes | [View in Canva](https://www.canva.com/d/7ASBmme8NaU1SCW) · [`canva/`](canva/) for PDF and PPTX exports |
 | **Interactive web deck** | The same 15 slides, animated, with live widgets that replay the app's rules | Live: https://ymhamdi.github.io/Presentation-ARIADNE-/ (once GitHub Pages is on) · or open [`index.html`](index.html) |
 
 ![Preview of the 15 Canva slides](preview/canva-deck-preview.png)
