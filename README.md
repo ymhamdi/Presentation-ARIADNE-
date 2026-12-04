@@ -75,7 +75,7 @@ Speaker notes for every slide: [speaker-notes.md](speaker-notes.md).
 
 ## Team
 
-| Area | Git account |
+| Area | Member |
 |---|---|
 | Platform, access rules, AI | `Amir-Bannani` |
 | Patient record, documents, medication, caregivers (backend) | `dzrder` |
@@ -83,3 +83,4 @@ Speaker notes for every slide: [speaker-notes.md](speaker-notes.md).
 | Doctor, clinic and pharmacy workspaces, care coordination | `ymhamdi` |
 | Cancer module | `mednourbenali5-max` |
 | Diabetes module | `WalaSelmiii` |
+| AI and mobile development | Hamza Achour |

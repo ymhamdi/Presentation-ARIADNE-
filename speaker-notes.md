@@ -56,7 +56,7 @@ Next steps, realistically. Done: a working prototype. Next three months: talk to
 
 ## 14. Team
 
-We are six engineering students, each owning one part: platform and access rules, the patient-record backend, the patient and caregiver screens, the professional workspaces and care coordination, which is my part, and the cancer and diabetes modules. One shared rulebook, and a test that fails the build if anyone crosses a module boundary. (≈15 s)
+We are seven engineering students, each owning one part: platform and access rules, the patient-record backend, the patient and caregiver screens, the professional workspaces and care coordination, which is my part, the cancer and diabetes modules, and AI and mobile development. One shared rulebook, and a test that fails the build if anyone crosses a module boundary. (≈15 s)
 
 ## 15. Thank you
 

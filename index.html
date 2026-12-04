@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer}
 .plus{position:absolute;color:#fff;font:800 28px/1 "Inter Tight",Inter,sans-serif;opacity:.55;animation:drift 9s ease-in-out infinite;pointer-events:none}
 .light .plus{color:var(--blue);opacity:.3}
 @keyframes drift{50%{transform:translate(10px,-16px) rotate(90deg)}}
-@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.slide{padding-bottom:110px}.src{position:static;margin-top:18px}}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.slide{padding-bottom:110px}.slide[style*="justify-content:center"]{justify-content:safe center!important}.src{position:static;margin-top:18px}}
 </style>
 </head>
 <body>
@@ -507,10 +507,11 @@ button{font:inherit;cursor:pointer}
 
 <!-- 14 TEAM -->
 <style>
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(20px,3vw,44px)}
-.team div{border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.team b{display:block;font:700 clamp(20px,1.8vw,28px) "Inter Tight",Inter,sans-serif;margin-bottom:6px}
-@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+.team{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:clamp(20px,3vw,44px)}
+.team div{flex:0 0 calc((100% - 48px)/4);min-width:0;border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.team b{display:block;font:700 clamp(18px,1.5vw,26px) "Inter Tight",Inter,sans-serif;margin-bottom:6px;overflow-wrap:anywhere}
+@media(max-width:1100px){.team div{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:860px){.team div{flex-basis:100%}}
 </style>
 <section class="slide dark" data-title="Team" style="justify-content:center">
   <span class="plus" style="left:30%;top:10%">+</span>
@@ -590,7 +591,7 @@ const notes=[
 "What we measured, honestly. 518 automated tests pass, zero fail. 86 backend tests exist only to check that someone is refused. 92 API operations behind five workspaces and twelve categories. What we don't claim: it's a prototype, not a medical device; the data is synthetic; the default AI is a rule-based stand-in; and we measured no accuracy for document reading, so we state none. (≈25 s)",
 "The business model, as working hypotheses. Patients and relatives use it free; that is how the record grows. The payers are the professionals whose work it simplifies: clinics through a subscription per clinician, pharmacies through a verification plan. The channel is built in: the clinic desk registers the patient, she claims her record with a code, and every prescription code brings a pharmacy in. CNAM and insurers come later with the claims module. No prices yet: the pilot tests them. (≈30 s)",
 "Next steps, realistically. Done: a working prototype. Next three months: talk to real patients, relatives and clinicians, because we haven't yet; Arabic and French screens; OCR; measure accuracy; deliver reminders. Then a pilot with one clinic and one pharmacy, only after INPDP approval and a clinical review. Later: more condition modules and the insurance workspace. (≈25 s)",
-"We are six engineering students, each owning one part: platform and access rules, the patient-record backend, the patient and caregiver screens, the professional workspaces and care coordination, which is my part, and the cancer and diabetes modules. One shared rulebook, and a test that fails the build if anyone crosses a module boundary. (≈15 s)",
+"We are seven engineering students, each owning one part: platform and access rules, the patient-record backend, the patient and caregiver screens, the professional workspaces and care coordination, which is my part, the cancer and diabetes modules, and AI and mobile development. One shared rulebook, and a test that fails the build if anyone crosses a module boundary. (≈15 s)",
 "To close: Salma's sheet of paper doesn't have to stay a sheet of paper. One patient, one record, and everyone sees only their part. The AI reads, people decide, and every refusal is enforced by the server and visible to the patient. Thank you. (≈10 s)"];
 
 /* thread rail */
@@ -728,7 +729,7 @@ let taskT;function runTask(){const t=document.getElementById('task'),c=document.
 document.getElementById('replayTask').onclick=runTask;
 
 /* team */
-const TEAM=[["Amir-Bannani","Platform, access rules, AI"],["dzrder","Patient record, documents, medication, caregivers (backend)"],["lou","Patient and caregiver screens"],["ymhamdi","Doctor, clinic and pharmacy workspaces, care coordination"],["mednourbenali5-max","Cancer module"],["WalaSelmiii","Diabetes module"]];
+const TEAM=[["Amir-Bannani","Platform, access rules, AI"],["dzrder","Patient record, documents, medication, caregivers (backend)"],["lou","Patient and caregiver screens"],["ymhamdi","Doctor, clinic and pharmacy workspaces, care coordination"],["mednourbenali5-max","Cancer module"],["WalaSelmiii","Diabetes module"],["Hamza Achour","AI and mobile development"]];
 document.getElementById('team').innerHTML=TEAM.map((t,i)=>`<div class="rv" style="--d:${i+1}"><b>${t[0]}</b><span style="opacity:.85">${t[1]}</span></div>`).join('');
 
 /* flowing threads background */
