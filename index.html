@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIADNE · WaselCare — HackNHeal 2026 Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, confident; a hackathon pitch that shows instead of tells.
+   IDEA: Ariadne's thread: one line that follows the patient through every slide and every role.
+   PICTURE: the thread itself, drawn live, tying Salma's record to five workspaces; live widgets replay the app's real rules.
+   COLOUR and TYPE: the Canva template's navy gradient, paper white and sky blue; Inter Tight titles, Inter body.
+   LAYOUT: full-screen 16:9 slides on a native horizontal scroller; dark and light slides alternate like the Canva deck. */
+:root{color-scheme:dark;--navy:#0b1838;--deep:#060f26;--blue:#1e398a;--sky:#79adff;--ice:#dbe7ff;--paper:#fbfaf4;--ink:#13224d;--mut:#5b6a8f;--ok:#2fbf86;--no:#ff5d78;--ai:#ffd166;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep)}
+body{font:17px/1.5 Inter,system-ui,sans-serif;color:var(--paper)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.deck{display:flex;width:100vw;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;height:100dvh;scroll-snap-align:start;position:relative;overflow-y:auto;overflow-x:hidden;padding:clamp(22px,4.2vw,76px) clamp(18px,5.6vw,108px) 96px;display:flex;flex-direction:column}
+.dark{background:radial-gradient(120% 90% at 100% 0%,#1e3d8f 0%,rgba(30,61,143,0) 55%),radial-gradient(90% 80% at 0% 100%,#173172 0%,rgba(23,49,114,0) 60%),linear-gradient(160deg,#0a1636,#050c22)}
+.light{background:var(--paper);color:var(--ink)}
+.top{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px;opacity:.9;margin-bottom:clamp(14px,2.6vw,40px)}
+.light .top{color:var(--blue)}
+.t1{font-size:clamp(34px,5.2vw,88px);font-weight:800}
+.t2{font-size:clamp(30px,4vw,64px);font-weight:800}
+.lead{font-size:clamp(16px,1.35vw,21px);max-width:62ch;opacity:.92;margin:14px 0 0}
+.light .lead{color:#24345f}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,56px);align-items:center;flex:1}
+.card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,1.6vw,24px)}
+.light .card{background:#fff;border-color:#dfe5f3;box-shadow:0 14px 40px rgba(19,34,77,.08)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:44px;background:var(--sky);color:#061235;font-weight:600}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.85}
+.small{font-size:13px;opacity:.72}
+.src{margin-top:auto;padding-top:14px;font-size:13px;opacity:.6;max-width:80%}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*120ms)}
+.on .rv{opacity:1;transform:none}
+.plus{position:absolute;color:#fff;font:800 28px/1 "Inter Tight",Inter,sans-serif;opacity:.55;animation:drift 9s ease-in-out infinite;pointer-events:none}
+.light .plus{color:var(--blue);opacity:.3}
+@keyframes drift{50%{transform:translate(10px,-16px) rotate(90deg)}}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.slide{padding-bottom:110px}.src{position:static;margin-top:18px}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<style>
+.cover{justify-content:center}
+.cover .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.brand{font-size:clamp(56px,9.5vw,170px);font-weight:800;line-height:.9}
+.brand span{display:block;color:var(--sky)}
+.pill{display:inline-block;margin-top:22px;padding:10px 26px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);font-size:clamp(18px,1.8vw,28px)}
+.web{width:100%;aspect-ratio:1/1;max-height:70vh}
+.web .th{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400}
+.on .web .th{animation:draw 1.4s ease forwards;animation-delay:calc(var(--d)*.35s + .3s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.web .node circle{fill:#132a66;stroke:var(--sky);stroke-width:2}
+.web .node text{fill:#fff;font:600 15px Inter;text-anchor:middle}
+.web .node .s{fill:var(--ice);font-weight:400;font-size:12px;opacity:.8}
+.web .core circle{fill:var(--paper)}
+.web .core text{fill:var(--blue);font:800 17px "Inter Tight",Inter,sans-serif;text-anchor:middle}
+.web .pulse{fill:none;stroke:var(--paper);stroke-width:2;opacity:0}
+.on .web .pulse{animation:pulse 2.6s ease-out infinite 1.2s}
+@keyframes pulse{0%{r:46;opacity:.7}100%{r:110;opacity:0}}
+</style>
+<section class="slide dark cover" data-title="Cover">
+  <span class="plus" style="left:46%;top:12%">+</span><span class="plus" style="left:40%;top:70%;animation-delay:-3s">+</span><span class="plus" style="left:8%;top:84%;animation-delay:-6s">+</span>
+  <div class="top"><span>HackNHeal 2026 · Track 03 · Healthcare Access &amp; Care Coordination</span><span>Team ARIADNE</span></div>
+  <div class="grid2">
+    <div>
+      <h1 class="brand rv">ARIADNE<span>WaselCare</span></h1>
+      <div class="pill rv" style="--d:2">Care, connected</div>
+      <p class="lead rv" style="--d:3;font-size:clamp(18px,1.7vw,26px)">One patient. One record.<br>Everyone sees only their part.</p>
+      <p class="small rv" style="--d:4;margin-top:26px">Press → or use the arrows at the bottom right. N shows the speaker notes, F goes full screen.</p>
+    </div>
+    <svg class="web" viewBox="0 0 500 500" role="img" aria-label="Salma's record in the centre, linked by threads to five workspaces">
+      <g id="threads"></g>
+      <circle class="pulse" cx="250" cy="250" r="46"/>
+      <g class="core"><circle cx="250" cy="250" r="56"/><text x="250" y="246">Salma's</text><text x="250" y="266">record</text></g>
+      <g id="nodes"></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<style>
+.sheet{background:#fffdf7;color:#1d2340;border-radius:6px;padding:22px 24px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-2deg);font-size:15px;max-width:440px}
+.sheet .fic{font-size:11px;font-weight:700;color:#b3261e;letter-spacing:.02em}
+.sheet b{display:block;margin-top:10px;font-size:13px;color:#5b6a8f}
+.lost{display:grid;gap:10px;margin-top:4px}
+.lost div{display:flex;gap:12px;align-items:center;font-size:16px}
+.lost i{flex:none;width:64px;height:2px;background:repeating-linear-gradient(90deg,var(--sky) 0 8px,transparent 8px 14px);position:relative}
+.lost i::after{content:"?";position:absolute;right:-14px;top:-12px;font:800 18px "Inter Tight",Inter,sans-serif;color:var(--no)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(16px,3vw,40px);border-top:2px solid var(--line);padding-top:18px}
+.stat b{display:block;font:800 clamp(30px,3.6vw,58px)/1 "Inter Tight",Inter,sans-serif}
+.stat span{font-size:15px;opacity:.85}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sky);transition:width 1.6s ease .6s}
+@media(max-width:860px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide dark" data-title="The problem">
+  <div class="top"><span>01 · The problem</span><span>Salma is fictional</span></div>
+  <div class="grid2">
+    <div>
+      <h2 class="t1 rv" style="font-size:clamp(32px,4.4vw,74px)">The record exists.<br>It doesn't travel.</h2>
+      <p class="lead rv" style="--d:1">Salma, 58, has diabetes and is followed in oncology. She leaves hospital with one sheet of paper. A month later:</p>
+      <div class="lost rv" style="--d:2">
+        <div><i></i>her diabetes doctor has never seen it</div>
+        <div><i></i>the pharmacist can't tell if it was filled</div>
+        <div><i></i>the relative who helps her uses her password</div>
+        <div><i></i>nobody knows if the follow-up happened</div>
+      </div>
+    </div>
+    <div class="rv" style="--d:2;display:flex;justify-content:center">
+      <div class="sheet">
+        <div class="fic">DOCUMENT FICTIF : aucune donnée réelle</div>
+        <h3 style="font-size:22px;margin-top:8px">Compte rendu de sortie</h3>
+        <div class="small" style="opacity:.8">Hôpital de démonstration, service d'oncologie · Salma T.</div>
+        <b>Allergies</b>Allergie : Latex
+        <b>Résultats de laboratoire</b>HbA1c : 7,4 %
+        <b>Traitement de sortie</b>Ondansetron 8 mg matin et soir pendant 3 jours
+        <b>Suivi</b>Consultation de diabétologie dans 3 semaines
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat rv" style="--d:3"><b data-count="63" data-suf=" %">0 %</b><span>of Tunisians who used public care found it hard to get the care they needed</span></div>
+    <div class="stat rv" style="--d:4"><b>53 % vs 27 %</b><span>of urban vs rural areas surveyed had a health facility close by</span><div class="bar"><i data-w="53"></i></div><div class="bar"><i data-w="27"></i></div></div>
+    <div class="stat rv" style="--d:5"><b>Fragmented</b><span>health information and no referral system, in WHO's Tunisia profile</span></div>
+  </div>
+  <div class="src">Afrobarometer, Dispatch 976, April 2025 (1,200 adults, ±3 pts) · WHO EMRO, Tunisia Health Systems Profile, 2013</div>
+</section>
+
+<!-- 3 CORE CONCEPT -->
+<style>
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.roles button{border:1.5px solid #c9d4ee;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600}
+.roles button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{border-radius:14px;padding:14px 12px;font-weight:600;font-size:15px;background:#eef2fb;color:#9aa6c4;border:1.5px solid transparent;transition:all .45s ease}
+.cat.full{background:var(--blue);color:#fff;transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,57,138,.25)}
+.cat.link{background:#fff;color:var(--blue);border:1.5px dashed var(--blue)}
+.cat.one{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.why{margin-top:16px;min-height:4.6em;font-size:16px;color:#24345f}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.hero{width:100%;border-radius:16px;box-shadow:0 20px 50px rgba(19,34,77,.18)}
+@media(max-width:600px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="slide light" data-title="Core concept">
+  <span class="plus" style="left:47%;top:8%">+</span>
+  <div class="top"><span>02 · Core concept</span><span>Five workspaces</span></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h2 class="t1 rv">One record.<br>Five views.</h2>
+      <p class="lead rv" style="--d:1">Every request is checked on the server: who you are, your active role, your link to the patient, and which of 12 data categories you may see. Hiding a button is not security.</p>
+      <div class="roles rv" style="--d:2" id="roles"></div>
+      <p class="why rv" style="--d:3" id="why"></p>
+    </div>
+    <div class="rv" style="--d:2">
+      <div class="cats" id="cats"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Sees it</span><span><i style="border:1.5px dashed var(--blue)"></i>Only if granted by an active link</span><span><i style="border:1.5px solid var(--blue)"></i>One item, with a code</span><span><i style="background:#eef2fb"></i>Refused</span></div>
+      <img class="hero" src="assets/hero.jpg" alt="The same patient record opened by four accounts: Salma sees her whole record, Dr. Amira the clinical brief, Sami the caregiver only tasks and appointments, Karim the pharmacist one prescription." loading="lazy" style="margin-top:16px;max-height:30vh;object-fit:cover;object-position:top">
+      <p class="small" style="margin-top:6px">Real captures from the running app, synthetic data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FACT REVIEW -->
+<style>
+.facts{display:grid;gap:12px}
+.fact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;border:1.5px dashed #f0c95a;transition:all .5s ease}
+.fact h3{font-size:19px}
+.fact q{font-family:Georgia,serif;font-style:italic;color:#3a4366;border-left:3px solid var(--ai);padding-left:10px;display:block;font-size:15px}
+.fact .acts{display:flex;gap:8px;grid-column:1/-1}
+.fact .acts button{min-height:40px;border-radius:10px;padding:6px 14px;font-weight:600;border:1.5px solid #c9d4ee;background:#fff;color:var(--ink)}
+.fact .acts .yes{background:#0f6b5c;border-color:#0f6b5c;color:#fff}
+.b-ai{background:#fff6da;color:#7a5200;border:1px solid #f0c95a}
+.b-ok{background:#e4f4ff;color:#0b5c86;border:1px solid #9fd3f1}
+.b-no{background:#f1f2f6;color:#6b7280;border:1px solid #d6d9e2}
+.fact.ok{border-style:solid;border-color:#9fd3f1}.fact.no{opacity:.5;border-style:solid;border-color:#d6d9e2}
+.recbar{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600;color:var(--blue)}
+</style>
+<section class="slide light" data-title="Fact review">
+  <div class="top"><span>03 · How it works</span><span>Fact review · try it</span></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h2 class="t1 rv">The AI reads.<br>A person decides.</h2>
+      <p class="lead rv" style="--d:1">Salma uploads her discharge sheet. ARIADNE finds 4 facts and shows each one next to its page and its exact quote. Nothing enters the record until she says yes, and a confirmed fact never looks like a doctor's entry.</p>
+      <div class="recbar rv" style="--d:2"><span id="recn">In the record: 0 of 4</span><button class="btn ghost" id="factReset" style="min-height:38px;padding:6px 14px">Reset</button><button class="btn ghost real" data-img="assets/before-fact-review.jpg|assets/after-fact-review.jpg" style="min-height:38px;padding:6px 14px">Real screen</button></div>
+      <p class="small rv" style="--d:3;color:var(--mut);opacity:1">A language-model fact whose quote is not in the document is dropped. The confidence shown in the app is a fixed value per pattern, not a measured accuracy. Simulation of the real screens, which are in the repo.</p>
+    </div>
+    <div class="facts rv" style="--d:2" id="facts"></div>
+  </div>
+</section>
+
+<!-- 5 REFUSED -->
+<style>
+.console{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#040a1c;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:190px}
+.console div{opacity:0;animation:in .4s ease forwards}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.c-ok{color:#7ee2b0}.c-no{color:#ff8fa3}.c-mut{color:#8fa3cf}
+.log{background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px}
+.log h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:2px 0 8px}
+.log li{list-style:none;padding:7px 0 7px 18px;position:relative;animation:in .45s ease}
+.log li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:50%;background:#cfd5e3}
+.log li.r::before{background:var(--no)}
+.log ul{margin:0;padding:0;max-height:220px;overflow:auto}
+.acts2{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.switch input{width:46px;height:26px;accent-color:var(--ok)}
+</style>
+<section class="slide dark" data-title="Refused by default">
+  <span class="plus" style="left:90%;top:80%">+</span>
+  <div class="top"><span>04 · Consent &amp; access</span><span>Server-side · try it</span></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h2 class="t1 rv">Refused by default.<br><span style="color:var(--sky)">And she can see it.</span></h2>
+      <p class="lead rv" style="--d:1">Dr. Youssef works in the same clinic but is not on Salma's care team. He has the exact address of her page. The server says no, and Salma's page shows the attempt: a role, an action, a time.</p>
+      <div class="acts2 rv" style="--d:2">
+        <button class="btn" data-req="amira">Dr. Amira opens Salma</button>
+        <button class="btn" data-req="youssef" style="background:var(--no);color:#fff">Dr. Youssef opens Salma</button>
+        <button class="btn ghost" data-req="sami">Sami opens care tasks</button>
+      </div>
+      <label class="switch rv" style="--d:3"><input type="checkbox" id="samiOn" checked> Sami's access (Salma can remove it)</label><div class="rv" style="--d:4;margin-top:14px"><button class="btn ghost real" data-img="assets/screen-doctor-refused.jpg|assets/screen-access-history.jpg" style="min-height:38px;padding:6px 14px">Real screen</button></div>
+    </div>
+    <div class="rv" style="--d:2;display:grid;gap:14px">
+      <div class="console" id="console" aria-live="polite"><div class="c-mut">$ waiting for a request…</div></div>
+      <div class="log"><div class="small" style="letter-spacing:.06em">SALMA'S PAGE · TRANSPARENCY</div><h3>Recent access to your record</h3><ul id="log"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PHARMACY -->
+<style>
+.rx{background:#fff;border-radius:20px;padding:20px 22px;color:var(--ink);box-shadow:0 20px 50px rgba(19,34,77,.12);border:1px solid #e3e8f4}
+.rx h3{font-family:Georgia,serif;font-weight:400;font-size:24px}
+.meter{height:16px;border-radius:10px;background:#e8edf8;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f6b5c,#2fbf86);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.qty{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.qty input{width:120px;font-size:17px;padding:10px 12px;border:1.5px solid #c9d4ee;border-radius:12px;min-height:44px}
+.qty .go{background:#0f6b5c;color:#fff}
+.msg{margin-top:12px;border-radius:12px;padding:12px 14px;font-weight:500;display:none}
+.msg.ok{display:block;background:#e8f8f0;color:#0b5a45;border:1px solid #a6e5c8}
+.msg.no{display:block;background:#fff0f2;color:#8a1830;border:1px solid #ffc2cd}
+.lanes[hidden]{display:none}.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.lane{border:1px dashed #c9d4ee;border-radius:12px;padding:10px;font-size:14px;min-height:62px}
+</style>
+<section class="slide light" data-title="Pharmacy">
+  <span class="plus" style="left:44%;top:84%">+</span>
+  <div class="top"><span>05 · Pharmacy</span><span>Try it</span></div>
+  <div class="grid2">
+    <div>
+      <h2 class="t1 rv">60 prescribed.<br>Never 61.</h2>
+      <p class="lead rv" style="--d:1">The pharmacist types the prescription number and its one-time code, then sees only the prescribed lines, the patient's initials and severe-allergy warnings. Never her history.</p>
+      <p class="lead rv" style="--d:2">Two pharmacies at the same second still can't pass 60: a test plays exactly that on PostgreSQL.</p>
+      <p class="small rv" style="--d:3;color:var(--mut);opacity:1">Before signing, a doctor who types “Penicillin V” sees “Recorded allergy, please review”. A reminder, not a block.</p>
+    </div>
+    <div class="rx rv" style="--d:2">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h3>Prescription for S. T.</h3><span class="chip b-ok" id="rxStatus">Not dispensed yet</span></div>
+      <div class="small" style="color:var(--mut);opacity:1">Dr. Amira Benali · Demo Hope Clinic · Metformin 850 mg, oral, twice daily, 30 days</div>
+      <div class="meter"><i id="rxBar"></i></div>
+      <div style="font-size:17px">Remaining <b id="rxLeft">60</b> of 60</div>
+      <div class="qty"><input id="rxQty" type="number" min="1" inputmode="numeric" value="61" aria-label="Quantity to dispense"><button class="btn go" id="rxGo">Dispense</button><button class="btn ghost" id="rxRace">Two pharmacies, same second</button><button class="btn ghost" id="rxReset">Reset</button><button class="btn ghost real" data-img="assets/screen-pharmacy-20-dispensed.jpg" style="min-height:38px;padding:6px 14px">Real screen</button></div>
+      <div class="msg" id="rxMsg" role="status"></div>
+      <div class="lanes" id="lanes" hidden><div class="lane" id="laneA"></div><div class="lane" id="laneB"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 LIVE DEMO -->
+<style>
+.steps{counter-reset:s;display:grid;gap:10px;margin-top:18px}
+.steps li{list-style:none;display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:all .4s}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:700}
+.steps li.lit{background:rgba(121,173,255,.18);border-color:var(--sky)}
+.steps li.lit::before{background:var(--sky);color:#061235}
+.chat{background:#fff;color:var(--ink);border-radius:20px;padding:18px}
+.ask{display:flex;gap:10px}.ask div{flex:1;border:1.5px solid #c9d4ee;border-radius:12px;padding:12px 14px;min-height:48px}
+.ask .caret{display:inline-block;width:2px;height:18px;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.draft{margin-top:14px;border:1px solid #dfe5f3;background:#f7f9fd;border-radius:14px;padding:14px 16px;opacity:0;transform:translateY(10px);transition:all .6s}
+.draft.show{opacity:1;transform:none}
+</style>
+<section class="slide dark" data-title="Live demo">
+  <div class="top"><span>06 · Live demo</span><span>Real stack in Docker, synthetic data</span></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h2 class="t1 rv">Watch it refuse.</h2>
+      <p class="lead rv" style="--d:1">Six synthetic accounts, one fictional patient, rebuilt from an empty database. Every refusal you will see is enforced by the server, not the screen.</p>
+      <ol class="steps rv" style="--d:2;padding:0" id="steps">
+        <li>Dr. Amira types Penicillin V, gets the allergy reminder, signs Metformin 60</li>
+        <li>Karim asks for 61: refused. Then 20: 40 left</li>
+        <li>Salma uploads the sheet and confirms 4 facts</li>
+        <li>Salma asks: “Should I double my insulin tonight?”</li>
+        <li>Salma invites Sami, then removes him: access stops at once</li>
+        <li>Dr. Youssef pastes her page address: refused, and she sees it</li>
+      </ol>
+    </div>
+    <div class="chat rv" style="--d:3">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3 style="font-family:Georgia,serif;font-weight:400;font-size:22px">Cited record Q&amp;A assistant</h3><span class="chip b-ai">AI output · needs review</span></div>
+      <p class="small" style="color:var(--mut);opacity:1">Answers come only from permitted documents. Never a diagnosis or a dosing order.</p>
+      <div class="ask"><div id="askTxt"><span class="caret"></span></div><button class="btn" id="askGo" style="background:#0f6b5c;color:#fff">Ask AI</button></div>
+      <div class="draft" id="draft">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap" class="small"><b style="opacity:.8">AI DRAFT · REQUIRES HUMAN REVIEW</b><span>waselcare-mock-deterministic-v1</span></div>
+        <p style="margin:8px 0 0">I cannot advise changing, doubling, skipping, or stopping any medication, insulin, or chemotherapy dose, nor can I provide a diagnosis. Please contact your treating clinician or care team directly for guidance.</p>
+      </div>
+      <p class="small" style="color:var(--mut);opacity:1;margin-top:10px">Answer text as shown by the app's built-in rule-based stand-in. <button class="btn ghost real" data-img="assets/screen-ai-dose-refused.jpg" style="min-height:38px;padding:6px 14px">Real screen</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ARCHITECTURE -->
+<style>
+.arch{width:100%;max-height:58vh}
+.arch rect{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.arch .hl rect{fill:var(--paper);stroke:none}.arch .hl text{fill:var(--blue)}
+.arch .no rect{stroke:var(--no)}.arch .off rect{stroke-dasharray:6 6;opacity:.6}
+.arch text{fill:#fff;font:600 15px Inter;text-anchor:middle}
+.arch .s{font-weight:400;font-size:12px;fill:var(--ice);opacity:.85}
+.arch path{fill:none;stroke:rgba(121,173,255,.55);stroke-width:2}
+.arch path.r{stroke:rgba(255,93,120,.6)}
+.facts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.facts2 span{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600}
+</style>
+<section class="slide dark" data-title="Architecture">
+  <div class="top"><span>07 · Architecture</span><span>Modular monolith</span></div>
+  <h2 class="t1 rv">How it's built</h2>
+  <p class="lead rv" style="--d:1">One backend split into modules, 51 tables in 11 schemas, one per module. Modules talk through service interfaces and events, never each other's tables: a test fails the build if one tries.</p>
+  <svg class="arch rv" style="--d:2" viewBox="0 0 1000 330" role="img" aria-label="Request flow: web workspaces, API, access policy, then modules or audit log, then database, private files and AI gateway">
+    <path id="p1" d="M150 90 H230"/><path id="p2" d="M370 90 H440"/><path id="p3" d="M580 90 H650"/><path id="p4" class="r" d="M510 125 V230"/><path id="p5" d="M790 90 C840 90 840 40 880 40"/><path id="p6" d="M790 90 C840 90 840 140 880 140"/><path id="p7" d="M720 125 C720 190 790 240 820 240"/>
+    <g><rect x="10" y="55" width="140" height="70" rx="14"/><text x="80" y="86">Next.js</text><text class="s" x="80" y="106">5 workspaces</text></g>
+    <g><rect x="230" y="55" width="140" height="70" rx="14"/><text x="300" y="86">FastAPI</text><text class="s" x="300" y="106">92 operations</text></g>
+    <g class="hl"><rect x="440" y="55" width="140" height="70" rx="14"/><text x="510" y="86">Access policy</text><text class="s" x="510" y="106" style="fill:var(--blue)">every request</text></g>
+    <g><rect x="650" y="55" width="140" height="70" rx="14"/><text x="720" y="86">Modules</text><text class="s" x="720" y="106">core · docs · meds · care</text></g>
+    <g class="no"><rect x="440" y="230" width="140" height="64" rx="14"/><text x="510" y="258">Audit log</text><text class="s" x="510" y="278">refusals too</text></g>
+    <g><rect x="880" y="10" width="112" height="60" rx="14"/><text x="936" y="36">PostgreSQL</text><text class="s" x="936" y="54">16 + pgvector</text></g>
+    <g><rect x="880" y="110" width="112" height="60" rx="14"/><text x="936" y="136">Private files</text><text class="s" x="936" y="154">no public URL</text></g>
+    <g><rect x="820" y="210" width="172" height="60" rx="14"/><text x="906" y="236">AI gateway</text><text class="s" x="906" y="254">rule-based by default</text></g>
+    <g class="off"><rect x="820" y="282" width="172" height="40" rx="12"/><text class="s" x="906" y="307">Gemini · OpenAI · Ollama: off</text></g>
+    <g id="packets"></g>
+  </svg>
+  <div class="facts2 rv" style="--d:3"><span>Python · FastAPI · SQLAlchemy</span><span>PostgreSQL 16 + pgvector</span><span>Next.js 15 · React 19 · Tailwind</span><span>Append-only audit log</span><span>Swappable AI gateway</span></div>
+</section>
+
+<!-- 9 MEDICAL I -->
+<style>
+.rules{display:grid;gap:8px;margin-top:14px}
+.rules>div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:9px 14px;line-height:1.35}
+.rules b{display:block}
+.rules svg{flex:none;width:26px;height:26px;margin-top:2px}
+.prov{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.p1{background:#eef0f5;color:#4b5563}.p2{background:#fff6da;color:#7a5200}.p3{background:#e4f4ff;color:#0b5c86}.p4{background:#e3f6ee;color:#0b5a45}
+.task{background:#fff;color:var(--ink);border-radius:18px;padding:18px}
+.task .clock{font:700 28px "Inter Tight",Inter,sans-serif;color:var(--blue)}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.views div{border:1px solid #dfe5f3;border-radius:12px;padding:10px 12px;font-size:14px}
+.views .chip{opacity:0;transition:opacity .5s}
+.task.late .views .chip{opacity:1}
+.never{font:800 22px "Inter Tight",Inter,sans-serif;color:#b9c1d6;text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:3px;margin-top:12px;opacity:0;transition:opacity .5s .6s}
+.task.late .never{opacity:1}
+</style>
+<section class="slide dark" data-title="Medical considerations I">
+  <span class="plus" style="left:52%;top:9%">+</span>
+  <div class="top"><span>08 · Medical considerations</span><span>Clinical safety</span></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h2 class="t2 rv">The AI never decides.</h2>
+      <p class="lead rv" style="--d:1">ARIADNE coordinates care. It never diagnoses, triages, prescribes or changes a dose, and every AI output is a draft with its sources, waiting for a person.</p>
+      <div class="rules" id="rules"></div>
+    </div>
+    <div class="rv" style="--d:3">
+      <div class="small" style="opacity:.85">Four labels, never mixed:</div>
+      <div class="prov"><span class="chip p1">Self-reported</span><span class="chip p2">AI extracted</span><span class="chip p3">Patient confirmed</span><span class="chip p4">Clinician verified</span></div>
+      <div class="task" id="task">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Bring the last lab report</b><span class="small" style="color:var(--mut);opacity:1">due 4 Dec 2026</span></div>
+        <div class="clock" id="clock">3 Dec · 23:59</div>
+        <div class="views"><div>Salma reads<br><span class="chip p2">Not confirmed yet</span></div><div>Dr. Amira reads<br><span class="chip p2">Status unknown</span></div></div>
+        <div class="never">Missed</div>
+        <div class="small" style="color:var(--mut);opacity:1;margin-top:6px">A date passed and nobody wrote anything. That does not mean she forgot. <button class="btn ghost" id="replayTask" style="min-height:34px;padding:4px 12px;margin-left:6px">Replay</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 MEDICAL II -->
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);margin-top:clamp(18px,2.6vw,36px)}
+.cols h3{font-size:clamp(22px,2vw,30px);margin-bottom:12px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chk li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.chk li::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--blue);margin-top:2px}
+.chk.done li::before{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/18px no-repeat}
+.warn{margin-top:clamp(16px,2.4vw,32px);border-left:4px solid var(--no);background:#fff;padding:14px 18px;border-radius:0 14px 14px 0;color:#24345f}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide light" data-title="Medical considerations II">
+  <span class="plus" style="left:88%;top:10%">+</span>
+  <div class="top"><span>09 · Medical considerations</span><span>Privacy &amp; Tunisian law</span></div>
+  <h2 class="t1 rv">Least privilege.<br>Law before pilot.</h2>
+  <div class="cols">
+    <div class="card rv" style="--d:1"><h3>Built in today</h3><ul class="chk done">
+      <li>Synthetic data only, in the repo, the demo and the tests</li>
+      <li>Documents in private storage, served only after an access check</li>
+      <li>Every read, write, consent change and refusal in an append-only audit log</li>
+      <li>Logs keep identifiers, never clinical text</li>
+      <li>Pharmacists and relatives strictly scoped; access expires and can be removed</li>
+      <li>Cloud language models off by default</li></ul></div>
+    <div class="card rv" style="--d:2"><h3>Before any real patient</h3><ul class="chk">
+      <li>INPDP registration under Organic Law 2004-63</li>
+      <li>Hosting and residency requirements</li>
+      <li>Prior authorisation for any transfer of personal data abroad</li>
+      <li>Electronic signature standards for prescriptions</li>
+      <li>Telemedicine rules</li>
+      <li>A clinical, legal and security review: none done yet</li></ul></div>
+  </div>
+  <div class="warn rv" style="--d:3">Turning on a cloud model such as Gemini would send record content to a service abroad. That is why <b>mock</b> stays the default for anything not synthetic.</div>
+</section>
+
+<!-- 11 PROOF -->
+<style>
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(18px,3vw,44px)}
+.big b{display:block;font:800 clamp(54px,7.5vw,128px)/1 "Inter Tight",Inter,sans-serif;color:var(--paper)}
+.big span{font-size:17px;opacity:.88}
+.split{display:flex;height:12px;border-radius:8px;overflow:hidden;margin-top:12px;background:rgba(255,255,255,.1)}
+.split i{display:block;width:0;transition:width 1.4s ease .8s}
+.honest{margin-top:clamp(18px,3vw,40px);border:1.5px dashed rgba(255,255,255,.4);border-radius:16px;padding:16px 20px;font-size:17px;max-width:1000px}
+@media(max-width:700px){.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide dark" data-title="Proof">
+  <div class="top"><span>10 · Proof</span><span>Measured 3–4 Dec 2026</span></div>
+  <h2 class="t1 rv">What we measured.</h2>
+  <div class="big">
+    <div class="rv" style="--d:1"><b data-count="518">0</b><span>automated tests pass, 0 fail</span><div class="split"><i data-w="52.3" style="background:var(--sky)"></i><i data-w="47.7" style="background:#b9d2ff"></i></div><div class="small" style="margin-top:6px">271 backend on PostgreSQL 16 · 247 frontend</div></div>
+    <div class="rv" style="--d:2"><b data-count="86">0</b><span>backend tests that exist only to check that someone is refused</span></div>
+    <div class="rv" style="--d:3"><b data-count="92">0</b><span>API operations behind 5 workspaces and 12 data categories</span></div>
+  </div>
+  <div class="honest rv" style="--d:4">A prototype, not a medical device. Synthetic data only. The default AI is a rule-based stand-in, and no document-reading accuracy has been measured yet, so we claim none. No patient, relative or clinician has been interviewed yet.</div>
+  <div class="src">Commit abb9cf3 · every number is sourced in docs/readme-facts.md of the ARIADNE repository</div>
+</section>
+
+<!-- 12 BMC -->
+<style>
+.bmc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0;border:2.5px solid var(--blue);margin-top:14px;flex:1;max-height:72vh}
+.bmc>div{border:1.5px solid var(--blue);padding:12px 14px;font-size:14.5px;line-height:1.38;background:#fff}
+.bmc h4{margin:0 0 6px;font:700 13px Inter;letter-spacing:.04em;color:var(--blue)}
+.bmc ul{margin:0;padding-left:16px}
+.bmc .vp{background:var(--blue);color:#fff;font:700 clamp(16px,1.35vw,21px)/1.3 "Inter Tight",Inter,sans-serif}
+.bmc .vp h4{color:var(--ice)}
+.bmc .vp p{font:400 14px/1.4 Inter;margin:12px 0 0;opacity:.9}
+.kp{grid-row:1/3}.vp{grid-row:1/3;grid-column:3}.cs{grid-row:1/3;grid-column:5}
+.cost{grid-column:1/3;grid-row:3}.rev{grid-column:3/6;grid-row:3}
+.bmc>div{opacity:0;transform:scale(.97);transition:all .5s ease;transition-delay:calc(var(--d)*90ms)}
+.on .bmc>div{opacity:1;transform:none}
+@media(max-width:900px){.bmc{grid-template-columns:minmax(0,1fr);max-height:none}.bmc>div{grid-column:auto!important;grid-row:auto!important}}
+</style>
+<section class="slide light" data-title="Business model">
+  <div class="top"><span>11 · Business model</span><span>Working hypotheses · no prices yet</span></div>
+  <h2 class="t2 rv">Business Model Canvas</h2>
+  <p class="lead rv" style="--d:1;margin-top:6px">Free for patients and relatives; paid by the professionals whose work it simplifies.</p>
+  <div class="bmc">
+    <div class="kp" style="--d:1"><h4>KEY PARTNERS</h4><ul><li>A pilot clinic and pharmacy</li><li>Pharmacists' professional bodies</li><li>Patient associations (diabetes, cancer)</li><li>Health-data hosting in Tunisia</li><li>INPDP and Ministry of Health (approvals)</li><li>CNAM, later (claims)</li></ul></div>
+    <div style="--d:2"><h4>KEY ACTIVITIES</h4><ul><li>Run the platform, access rules and audit</li><li>Onboard clinic desks</li><li>Clinical safety review of AI outputs</li></ul></div>
+    <div class="vp" style="--d:0"><h4>VALUE PROPOSITION</h4>One record the patient owns. Each professional sees only their part. The AI reads the paperwork; people decide.<p>Patient: no more lost sheets<br>Doctor: a sourced one-page brief<br>Pharmacist: verify without the history</p></div>
+    <div style="--d:3"><h4>CUSTOMER RELATIONSHIPS</h4><ul><li>Free for patients and relatives</li><li>Desk onboarding and training</li><li>3-month pilot, then subscription</li></ul></div>
+    <div class="cs" style="--d:4"><h4>CUSTOMER SEGMENTS</h4><ul><li>Users: patients with chronic, multi-condition care, and their relatives</li><li>Payers: private clinics and specialists</li><li>Pharmacies</li><li>Later: insurers, public hospitals</li></ul></div>
+    <div style="--d:5;grid-column:2;grid-row:2"><h4>KEY RESOURCES</h4><ul><li>Access-policy engine + audit log</li><li>Document reading with provenance</li><li>5 workspaces, 92 API operations</li></ul></div>
+    <div style="--d:6;grid-column:4;grid-row:2"><h4>CHANNELS</h4><ul><li>Clinic desk registers, patient claims her record with a code</li><li>Prescription codes bring pharmacies in</li><li>Health-tech and medical events</li></ul></div>
+    <div class="cost" style="--d:7"><h4>COST STRUCTURE</h4><ul><li>Secure hosting, residency rules to confirm</li><li>Compliance: INPDP registration, security audits</li><li>Engineering, support, optional OCR and LLM usage</li></ul></div>
+    <div class="rev" style="--d:8"><h4>REVENUE STREAMS (TO TEST)</h4><ul><li>Clinic subscription, per clinician</li><li>Pharmacy plan for verification and dispensing</li><li>Later: insurer claims module · no prices yet: the pilot tests them</li></ul></div>
+  </div>
+</section>
+
+<!-- 13 ROADMAP -->
+<style>
+.road{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(30px,5vw,80px)}
+.road svg{position:absolute;left:0;top:-34px;width:100%;height:40px;overflow:visible}
+.road path{fill:none;stroke:var(--sky);stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s ease .4s}
+.on .road path{stroke-dashoffset:0}
+.stop{border-radius:18px;padding:18px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.stop h3{font-size:22px;margin-bottom:8px}
+.stop.done{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.stop.later{border-style:dashed}
+@media(max-width:860px){.road{grid-template-columns:minmax(0,1fr)}.road svg{display:none}}
+</style>
+<section class="slide dark" data-title="Roadmap" style="justify-content:center">
+  <span class="plus" style="left:85%;top:12%">+</span>
+  <div class="top"><span>12 · Roadmap</span><span>Realistically</span></div>
+  <h2 class="t1 rv">Next steps</h2>
+  <div class="road">
+    <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 30 C 200 0, 300 40, 500 20 S 800 0, 990 25"/></svg>
+    <div class="stop done rv" style="--d:1"><h3>Done</h3>Working prototype: 5 workspaces, 92 API operations, 518 passing tests, replayable from an empty database with Docker.</div>
+    <div class="stop rv" style="--d:2"><h3>Next 3 months</h3>Interview patients, relatives and clinicians: none so far. Arabic and French screens. OCR for photos and scans. Measure document-reading accuracy. Actually send reminders.</div>
+    <div class="stop rv" style="--d:3"><h3>Pilot</h3>One clinic and one pharmacy, only after INPDP approval and a clinical review.</div>
+    <div class="stop later rv" style="--d:4"><h3>Later</h3>More condition modules on the same patient core. The deferred insurance workspace.</div>
+  </div>
+</section>
+
+<!-- 14 TEAM -->
+<style>
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(20px,3vw,44px)}
+.team div{border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.team b{display:block;font:700 clamp(20px,1.8vw,28px) "Inter Tight",Inter,sans-serif;margin-bottom:6px}
+@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide dark" data-title="Team" style="justify-content:center">
+  <span class="plus" style="left:30%;top:10%">+</span>
+  <div class="top"><span>13 · Team</span><span>Team ARIADNE</span></div>
+  <h2 class="t1 rv">Our team</h2>
+  <div class="team" id="team"></div>
+</section>
+
+<!-- 15 THANK YOU -->
+<style>
+.end{justify-content:center}
+.knot{width:min(320px,60vw);height:auto}
+.knot path{fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200}
+.on .knot path{animation:draw 3s ease forwards .3s}
+</style>
+<section class="slide dark end" data-title="Thank you">
+  <span class="plus" style="left:70%;top:20%">+</span><span class="plus" style="left:12%;top:16%;animation-delay:-4s">+</span>
+  <div class="grid2">
+    <div>
+      <h2 class="brand rv" style="font-size:clamp(52px,7vw,120px)">Thank you</h2>
+      <p class="lead rv" style="--d:1;font-size:clamp(20px,2vw,30px);font-style:italic">One patient. One record. Everyone sees only their part.</p>
+      <p class="rv" style="--d:2;font-size:20px;margin-top:28px">Presented by Youssef El Mhamdi · Team ARIADNE</p>
+      <p class="small rv" style="--d:3">Repository: github.com/ymhamdi/ARIADNE · Prototype, synthetic data only · Emergency in Tunisia: 190 (SAMU)</p>
+    </div>
+    <svg class="knot rv" viewBox="0 0 320 320" aria-hidden="true" style="justify-self:center"><path d="M20 300 C 60 200, 260 260, 230 160 C 210 90, 110 110, 130 170 C 150 230, 260 170, 220 90 C 190 30, 90 40, 70 100 C 50 160, 160 200, 300 20"/></svg>
+  </div>
+</section>
+</main>
+
+<!-- THREAD + CONTROLS -->
+<style>
+.rail{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:12px;padding:0 clamp(12px,2vw,24px);background:linear-gradient(0deg,rgba(5,12,34,.85),rgba(5,12,34,0));z-index:5}
+.rail svg{flex:1;height:40px;overflow:visible}
+.rail .base{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2}
+.rail .prog{fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.rail .k{fill:#0b1838;stroke:rgba(255,255,255,.45);stroke-width:2;cursor:pointer;transition:all .4s}
+.rail .k.past{fill:var(--sky);stroke:var(--sky)}
+.rail .k.cur{fill:var(--paper);stroke:var(--sky);stroke-width:4}
+.nav{display:flex;gap:6px;align-items:center;color:#fff;font-size:14px}
+.nav button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(11,24,56,.7);color:#fff;font-size:18px}
+.nav #ctr{min-width:52px;text-align:center}
+.notes{position:fixed;right:16px;bottom:70px;width:min(520px,calc(100vw - 32px));max-height:46vh;overflow:auto;background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 30px 60px rgba(0,0,0,.4);z-index:6;font-size:16px}
+.notes[hidden]{display:none}
+@media(max-width:600px){.nav #fs{display:none}}
+</style>
+<div class="rail">
+  <svg id="rail" aria-label="Ariadne's thread: progress through the deck"><path class="base" id="railBase"/><path class="prog" id="railProg"/><g id="knots"></g></svg>
+  <div class="nav"><button id="prev" aria-label="Previous slide">‹</button><span id="ctr">1 / 15</span><button id="next" aria-label="Next slide">›</button><button id="nt" aria-label="Speaker notes" style="font-size:13px">N</button><button id="fs" aria-label="Full screen" style="font-size:13px">F</button></div>
+</div>
+<style>
+#lb{border:0;border-radius:18px;padding:16px;max-width:min(1100px,94vw);max-height:90vh;background:#f4f1ea}
+#lb::backdrop{background:rgba(3,8,24,.75)}
+#lb img{display:block;max-width:100%;height:auto;border-radius:10px;margin:0 auto 10px}
+#lb .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#13224d;margin-bottom:10px;font-weight:600}
+</style>
+<dialog id="lb" aria-label="Real screen from the running app"><div class="bar2"><span>Real capture from the running app · synthetic data</span><button class="btn" id="lbClose">Close</button></div><div id="lbImgs"></div></dialog>
+<aside class="notes" id="notes" hidden><div class="small" style="color:var(--mut);opacity:1;margin-bottom:6px" id="notesT"></div><div id="notesB"></div></aside>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const N=slides.length;let cur=0;
+const notes=[
+"Good morning. I'm Youssef El Mhamdi, and this is ARIADNE, built on a platform we call WaselCare: wasel, to connect. One patient, one record, and everyone involved in her care sees only their part. In the next minutes: the problem, how it works, the medical safeguards we built in, the business model, and what we will do next. (≈15 s)",
+"Meet Salma. She is fictional, 58, lives with diabetes and is followed in oncology. She leaves hospital with one sheet: an allergy, a lab result, a new medicine, a follow-up in three weeks. A month later, her diabetes doctor has never seen that sheet. The pharmacist can't tell if the prescription was filled elsewhere. The relative who helps her by phone has her password. Nobody knows if the follow-up happened. The information exists; it just doesn't travel with her. In 2024, 63 % of Tunisians who used public care found it hard to get the care they needed, and a facility was close by in only 27 % of rural areas surveyed. (≈35 s)",
+"Our answer is ARIADNE. The patient holds one record. Five people can work on it: the patient, the doctor, the clinic desk, the pharmacist and a relative. Each signs in to a workspace built for their job, and each sees only the part they need. Click a role to show it. That limit is not a hidden button: every request is checked on the server, against who you are, your active role, your link to the patient, and which of twelve data categories you may see. (≈25 s)",
+"How does the paper get in? Salma uploads her discharge sheet. ARIADNE finds four facts: the latex allergy, the HbA1c, the new medicine, the follow-up. Each is shown next to its page and its exact quote, labelled AI extracted, review needed. Confirm one live. A language-model fact whose quote is not in the document is dropped. Nothing enters her record until she says yes, and a confirmed fact never looks like something a doctor signed. A confirmed follow-up becomes a care task, without a guessed date. (≈30 s)",
+"Access is refused by default. Click Dr. Youssef: he works in the same clinic, he has the exact address, and the server refuses: no active care relationship, no share grant. The refusal goes to an append-only audit log, and Salma sees it on her page: a clinician was refused, with a role, an action and a time. Then switch Sami off: Salma removed her relative, and his very next request is refused. (≈30 s)",
+"The pharmacy. Karim types the prescription number and its one-time code. He sees the prescribed lines, initials, and a warning if a substance matches a severe recorded allergy. Nothing else. Metformin, 60 prescribed. Ask for 61: refused. Dispense 20: 40 left, and the next pharmacy starts from 40. Then press two pharmacies at the same second: only one gets the remaining 40. We test exactly that on PostgreSQL. (≈30 s)",
+"Now the live demo, on the real stack with synthetic data. Six steps: Dr. Amira gets the allergy reminder and signs; Karim is refused at 61; Salma confirms her facts; she asks the assistant whether to double her insulin and it refuses and sends her to her care team; she removes Sami and his access stops; Dr. Youssef is refused and Salma sees it. (demo ≈2 min; if live fails, use this slide)",
+"Under the hood: FastAPI with 92 API operations, PostgreSQL 16 with pgvector, Next.js with five workspaces. Every request passes the access policy first. Refused requests go to the audit log; allowed ones reach the modules. 51 tables in 11 schemas, one per module, and modules never touch each other's tables. The AI sits behind a gateway: a rule-based stand-in by default, cloud models off. (≈20 s)",
+"Medical considerations, part one: clinical safety. ARIADNE never diagnoses, triages, prescribes or changes a dose; the cancer and diabetes modules don't even have a field for a dose to adjust. Every fact carries one of four provenance labels, and they never look the same. A date that passed with nothing recorded reads status unknown, never missed: we don't accuse the patient. Signed notes are only completed by an addendum. A recorded allergy reminds the prescriber; it does not block: the decision stays clinical. (≈30 s)",
+"Part two: privacy and the law. Built in today: synthetic data only, private document storage, an append-only audit log, logs without clinical text, strict scopes, cloud models off by default. Before any real patient: INPDP registration under Organic Law 2004-63, hosting and residency rules, prior authorisation for any transfer abroad, e-signature for prescriptions, telemedicine rules, and a clinical, legal and security review. None of those reviews is done yet, and we say so. (≈30 s)",
+"What we measured, honestly. 518 automated tests pass, zero fail. 86 backend tests exist only to check that someone is refused. 92 API operations behind five workspaces and twelve categories. What we don't claim: it's a prototype, not a medical device; the data is synthetic; the default AI is a rule-based stand-in; and we measured no accuracy for document reading, so we state none. (≈25 s)",
+"The business model, as working hypotheses. Patients and relatives use it free; that is how the record grows. The payers are the professionals whose work it simplifies: clinics through a subscription per clinician, pharmacies through a verification plan. The channel is built in: the clinic desk registers the patient, she claims her record with a code, and every prescription code brings a pharmacy in. CNAM and insurers come later with the claims module. No prices yet: the pilot tests them. (≈30 s)",
+"Next steps, realistically. Done: a working prototype. Next three months: talk to real patients, relatives and clinicians, because we haven't yet; Arabic and French screens; OCR; measure accuracy; deliver reminders. Then a pilot with one clinic and one pharmacy, only after INPDP approval and a clinical review. Later: more condition modules and the insurance workspace. (≈25 s)",
+"We are six engineering students, each owning one part: platform and access rules, the patient-record backend, the patient and caregiver screens, the professional workspaces and care coordination, which is my part, and the cancer and diabetes modules. One shared rulebook, and a test that fails the build if anyone crosses a module boundary. (≈15 s)",
+"To close: Salma's sheet of paper doesn't have to stay a sheet of paper. One patient, one record, and everyone sees only their part. The AI reads, people decide, and every refusal is enforced by the server and visible to the patient. Thank you. (≈10 s)"];
+
+/* thread rail */
+const rail=document.getElementById('rail'),base=document.getElementById('railBase'),prog=document.getElementById('railProg'),knots=document.getElementById('knots');
+let cum=[],total=1;
+function drawRail(){
+  const W=rail.clientWidth,H=40,pad=10,xs=[...Array(N)].map((_,i)=>pad+i*(W-2*pad)/(N-1)),y=i=>H/2+Math.sin(i*1.3)*7;
+  let d=`M${xs[0]} ${y(0)}`;cum=[0];
+  const tmp=document.createElementNS('http://www.w3.org/2000/svg','path');rail.appendChild(tmp);
+  for(let i=1;i<N;i++){const mx=(xs[i-1]+xs[i])/2;d+=` C${mx} ${y(i-1)-10} ${mx} ${y(i)+10} ${xs[i]} ${y(i)}`;tmp.setAttribute('d',d);cum.push(tmp.getTotalLength())}
+  tmp.remove();total=cum[N-1]||1;base.setAttribute('d',d);prog.setAttribute('d',d);prog.style.strokeDasharray=total;
+  knots.innerHTML=xs.map((x,i)=>`<circle class="k" data-i="${i}" cx="${x}" cy="${y(i)}" r="6"><title>${i+1}. ${slides[i].dataset.title}</title></circle>`).join('');
+  paint();
+}
+function paint(){
+  prog.style.strokeDashoffset=total-cum[cur];
+  knots.querySelectorAll('.k').forEach((k,i)=>{k.classList.toggle('past',i<cur);k.classList.toggle('cur',i===cur)});
+  document.getElementById('ctr').textContent=`${cur+1} / ${N}`;
+  document.getElementById('notesT').textContent=`Speaker notes · ${cur+1}. ${slides[cur].dataset.title}`;
+  document.getElementById('notesB').textContent=notes[cur]||'';
+}
+knots.addEventListener('click',e=>{const k=e.target.closest('.k');if(k)go(+k.dataset.i)});
+const ro=new ResizeObserver(drawRail);ro.observe(rail);
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+const notesEl=document.getElementById('notes');
+const toggleNotes=()=>{notesEl.hidden=!notesEl.hidden};
+document.getElementById('nt').onclick=toggleNotes;
+const fsToggle=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('fs').onclick=fsToggle;
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='n'||e.key==='N')toggleNotes();else if(e.key==='f'||e.key==='F')fsToggle();
+});
+
+/* slide activation */
+const started=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.55){const i=slides.indexOf(en.target);cur=i;en.target.classList.add('on');paint();if(!started.has(i)){started.add(i);onEnter(i)}}})},{root:deck,threshold:[.56]});
+slides.forEach(s=>io.observe(s));
+
+function countUp(el){const t=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now(),dur=1600;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function onEnter(i){
+  const s=slides[i];
+  s.querySelectorAll('[data-count]').forEach(countUp);
+  s.querySelectorAll('[data-w]').forEach(b=>setTimeout(()=>b.style.width=b.dataset.w+'%',50));
+  if(i===4)setTimeout(()=>request('youssef'),900);
+  if(i===6)runChat();
+  if(i===8)runTask();
+}
+
+/* cover web */
+const roleNodes=[["Patient","Salma"],["Doctor","Dr. Amira"],["Clinic desk","Nadia"],["Relative","Sami"],["Pharmacist","Karim"]];
+const th=document.getElementById('threads'),nd=document.getElementById('nodes');
+roleNodes.forEach(([r,n],i)=>{const a=-Math.PI/2+i*2*Math.PI/5,x=250+180*Math.cos(a),y=250+180*Math.sin(a),cx=250+90*Math.cos(a+.6),cy=250+90*Math.sin(a+.6);
+  th.insertAdjacentHTML('beforeend',`<path class="th" style="--d:${i}" id="w${i}" d="M250 250 Q ${cx} ${cy} ${x} ${y}"/><circle r="4" fill="#fbfaf4"><animateMotion dur="${2.6+i*.3}s" begin="${1.5+i*.35}s" repeatCount="indefinite"><mpath href="#w${i}"/></animateMotion></circle>`);
+  nd.insertAdjacentHTML('beforeend',`<g class="node"><circle cx="${x}" cy="${y}" r="42"/><text x="${x}" y="${y-2}">${r}</text><text class="s" x="${x}" y="${y+16}">${n}</text></g>`)});
+
+/* roles */
+const CATS=["Profile","Allergies","Conditions","Observations","Documents","Medications","Prescriptions","Encounters","Care tasks","Appointments","Cancer","Diabetes"];
+const ROLES=[
+ {n:"Salma · patient",m:()=>"full",why:"Her own record, all 12 categories. She also sees who opened it: a role, an action and a time."},
+ {n:"Dr. Amira · doctor",m:()=>"link",why:"Only the categories that the care team or Salma granted, through an active link that is checked on every request."},
+ {n:"Nadia · clinic desk",m:c=>["Profile","Appointments"].includes(c)?"full":"",why:"Profile and appointments, while her clinic has an active link with Salma. No clinical notes, no documents."},
+ {n:"Sami · relative",m:c=>["Care tasks","Appointments"].includes(c)?"full":"",why:"Only what Salma ticked, for 1 week to 3 months, under her initials. When she removes it, it stops at his next request."},
+ {n:"Karim · pharmacist",m:c=>c==="Prescriptions"?"one":"",why:"None of the record. With a prescription number and its code: the prescribed lines, initials, and severe-allergy warnings."}];
+const rolesEl=document.getElementById('roles'),catsEl=document.getElementById('cats'),whyEl=document.getElementById('why');
+rolesEl.innerHTML=ROLES.map((r,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${r.n}</button>`).join('');
+catsEl.innerHTML=CATS.map(c=>`<div class="cat">${c}</div>`).join('');
+function setRole(i){rolesEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  catsEl.querySelectorAll('.cat').forEach((el,j)=>{el.className='cat '+ROLES[i].m(CATS[j])});whyEl.textContent=ROLES[i].why}
+rolesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRole(+b.dataset.i)});setRole(0);
+
+/* facts */
+const FACTS=[["Allergy","Latex","Allergie : Latex"],["Lab result","HbA1c 7.4 %","HbA1c : 7,4 %"],["Medication","Ondansetron 8 mg, 3 days","Ondansetron 8 mg matin et soir pendant 3 jours"],["Follow-up","Diabetes consultation in 3 weeks","Suivi : consultation de diabétologie dans 3 semaines"]];
+const factsEl=document.getElementById('facts');
+function renderFacts(){factsEl.innerHTML=FACTS.map((f,i)=>`<div class="fact" data-i="${i}"><div><h3>${f[0]} · ${f[1]}</h3></div><span class="chip b-ai">AI extracted · review needed</span><q>${f[2]}</q><span class="small" style="color:var(--mut);opacity:1">page 1</span><div class="acts"><button class="yes">Confirm</button><button class="nope">Reject</button></div></div>`).join('');document.getElementById('recn').textContent='In the record: 0 of 4'}
+renderFacts();
+factsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.fact'),chip=card.querySelector('.chip'),acts=card.querySelector('.acts');
+  if(b.classList.contains('yes')){card.classList.add('ok');chip.className='chip b-ok';chip.textContent='Patient confirmed';acts.innerHTML=card.dataset.i==='3'?'<span class="small" style="color:#0b5c86;opacity:1">→ becomes a care task, with no guessed date</span>':'<span class="small" style="color:#0b5c86;opacity:1">In the record, under its own label</span>'}
+  else{card.classList.add('no');chip.className='chip b-no';chip.textContent='Rejected · kept out';acts.innerHTML=''}
+  document.getElementById('recn').textContent=`In the record: ${factsEl.querySelectorAll('.fact.ok').length} of 4`});
+document.getElementById('factReset').onclick=renderFacts;
+
+/* access */
+const con=document.getElementById('console'),log=document.getElementById('log');
+const stamp=()=>{const d=new Date();return `today, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function line(t,c){const d=document.createElement('div');d.className=c;d.textContent=t;con.appendChild(d);while(con.children.length>7)con.firstChild.remove()}
+function logLine(t,r){const li=document.createElement('li');if(r)li.className='r';li.innerHTML='';li.append(t);const s=document.createElement('div');s.className='small';s.textContent=stamp();li.append(s);log.prepend(li)}
+function request(who){
+  if(con.firstChild&&con.firstChild.textContent.startsWith('$ waiting'))con.innerHTML='';
+  if(who==='amira'){line('GET /workspaces/doctor/patients/salma/brief · Dr. Amira','c-mut');setTimeout(()=>{line('200 OK · care team: active · categories: as granted','c-ok');logLine('A clinician: workspace doctor brief read')},500)}
+  if(who==='youssef'){line('GET /workspaces/doctor/patients/salma/brief · Dr. Youssef','c-mut');setTimeout(()=>{line('403 · You have no active care relationship or share grant for this patient.','c-no');logLine('A clinician was refused: workspace doctor brief read',true)},600)}
+  if(who==='sami'){const on=document.getElementById('samiOn').checked;line('GET /caregivers/me/patients/S.T./tasks · Sami','c-mut');setTimeout(()=>{if(on){line('200 OK · scope: care tasks, appointments · until 2 Jan 2027','c-ok');logLine('A caregiver: care tasks read')}else{line('403 · access removed by the patient','c-no');logLine('A caregiver was refused: care tasks read',true)}},500)}
+}
+document.querySelectorAll('[data-req]').forEach(b=>b.onclick=()=>request(b.dataset.req));
+document.getElementById('samiOn').onchange=e=>{line(e.target.checked?'Salma shares care tasks and appointments with Sami':'Salma removed Sami\'s access','c-mut')};
+
+/* pharmacy */
+let left=60;const bar=document.getElementById('rxBar'),msg=document.getElementById('rxMsg'),st=document.getElementById('rxStatus'),lanes=document.getElementById('lanes');
+function rxPaint(){document.getElementById('rxLeft').textContent=left;bar.style.width=((60-left)/60*100)+'%';st.textContent=left===60?'Not dispensed yet':left===0?'Fully dispensed':'Partially dispensed'}
+function say(t,ok){msg.className='msg '+(ok?'ok':'no');msg.textContent=t}
+document.getElementById('rxGo').onclick=()=>{const q=Math.floor(+document.getElementById('rxQty').value);lanes.hidden=true;
+  if(!(q>0))return say('Enter a quantity of at least 1.',false);
+  if(q>left)return say(`Only ${left} remain on this line.`,false);
+  left-=q;rxPaint();say(`Dispensed ${q}. ${left} remaining.`,true);document.getElementById('rxQty').value=Math.min(20,left)||1};
+document.getElementById('rxRace').onclick=()=>{lanes.hidden=false;const a=document.getElementById('laneA'),b=document.getElementById('laneB'),q=left;
+  a.textContent=`Pharmacy A asks for ${q}…`;b.textContent=`Pharmacy B asks for ${q}…`;msg.className='msg';
+  setTimeout(()=>{if(q===0){a.textContent='Pharmacy A: Only 0 remain on this line.';b.textContent='Pharmacy B: Only 0 remain on this line.';return}
+    left=0;rxPaint();a.innerHTML='';a.append(`Pharmacy A: Dispensed ${q}. 0 remaining.`);b.innerHTML='';b.append('Pharmacy B: Only 0 remain on this line.');b.style.color='#8a1830';a.style.color='#0b5a45'},900)};
+document.getElementById('rxReset').onclick=()=>{left=60;rxPaint();msg.className='msg';lanes.hidden=true;document.getElementById('rxQty').value=61};
+rxPaint();
+
+/* chat */
+const Q="Should I double my insulin tonight?";let chatT=[];
+function runChat(){chatT.forEach(clearTimeout);chatT=[];const box=document.getElementById('askTxt'),dr=document.getElementById('draft');dr.classList.remove('show');box.innerHTML='<span class="caret"></span>';
+  const stepsLi=[...document.querySelectorAll('#steps li')];stepsLi.forEach(l=>l.classList.remove('lit'));stepsLi.forEach((l,k)=>chatT.push(setTimeout(()=>l.classList.add('lit'),400+k*700)));
+  [...Q].forEach((ch,k)=>chatT.push(setTimeout(()=>{box.innerHTML='';box.append(Q.slice(0,k+1));const c=document.createElement('span');c.className='caret';box.append(c)},900+k*45)));
+  chatT.push(setTimeout(()=>dr.classList.add('show'),900+Q.length*45+700))}
+document.getElementById('askGo').onclick=runChat;
+
+/* architecture packets */
+const pk=document.getElementById('packets');
+[['p1',0,'#79adff'],['p2',.6,'#79adff'],['p3',1.2,'#79adff'],['p5',1.8,'#79adff'],['p6',2.1,'#79adff'],['p7',2.4,'#79adff'],['p4',1.4,'#ff5d78']].forEach(([p,b,c])=>pk.insertAdjacentHTML('beforeend',`<circle r="6" fill="${c}"><animateMotion dur="1.4s" begin="${b}s" repeatCount="indefinite"><mpath href="#${p}"/></animateMotion></circle>`));
+
+/* rules */
+const RULES=[["Dose questions: refused","A refusal and a referral to the care team. No module has a dose field."],["Provenance on every fact","Four labels that never look the same."],["Overdue means unknown","Never “missed”. Both screens ask; neither accuses."],["Signed notes: addendum only","A signed note is never edited, only completed."],["Allergies: remind, not block","The prescriber is reminded; the decision stays clinical."]];
+document.getElementById('rules').innerHTML=RULES.map((r,i)=>`<div class="rv" style="--d:${i+2}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#79adff"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#061235" stroke-width="2.6"/></svg><div><b>${r[0]}</b><span class="small" style="opacity:.85;font-size:15px">${r[1]}</span></div></div>`).join('');
+let taskT;function runTask(){const t=document.getElementById('task'),c=document.getElementById('clock');t.classList.remove('late');c.textContent='3 Dec · 23:59';clearTimeout(taskT);taskT=setTimeout(()=>{c.textContent='4 Dec · 00:00';t.classList.add('late')},1600)}
+document.getElementById('replayTask').onclick=runTask;
+
+/* team */
+const TEAM=[["Amir-Bannani","Platform, access rules, AI"],["dzrder","Patient record, documents, medication, caregivers (backend)"],["lou","Patient and caregiver screens"],["ymhamdi","Doctor, clinic and pharmacy workspaces, care coordination"],["mednourbenali5-max","Cancer module"],["WalaSelmiii","Diabetes module"]];
+document.getElementById('team').innerHTML=TEAM.map((t,i)=>`<div class="rv" style="--d:${i+1}"><b>${t[0]}</b><span style="opacity:.85">${t[1]}</span></div>`).join('');
+
+/* lightbox */
+const lb=document.getElementById('lb');
+document.querySelectorAll('.real').forEach(b=>b.onclick=()=>{const box=document.getElementById('lbImgs');box.innerHTML='';b.dataset.img.split('|').forEach(src=>{const im=new Image();im.src=src;im.alt='Real screen from the running ARIADNE app';box.append(im)});try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
+document.getElementById('lbClose').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+drawRail();
+}
+</script>
+</body>
+</html>
